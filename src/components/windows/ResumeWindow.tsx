@@ -5,7 +5,8 @@ import { PORTFOLIO_DATA } from "@/data/portfolioData";
 import { ResumeDocIcon } from "@/components/icons/PixelIcons";
 
 export default function ResumeWindow() {
-  const { owner, skills, projects, credentials, contact } = PORTFOLIO_DATA;
+  const { owner, skills, publications, projects, credentials, contact } =
+    PORTFOLIO_DATA;
   const [viewMode, setViewMode] = useState<"pdf" | "sheet">("pdf");
 
   return (
@@ -75,14 +76,15 @@ export default function ResumeWindow() {
                 {owner.name}
               </h1>
               <p className="text-sm font-medium text-neutral-700 mt-0.5">
-                BS Information Technology Student (GPA: {owner.gpa}) •
-                Full-Stack, QA &amp; Project Management
+                {owner.location} • {owner.degree}
               </p>
             </div>
             <div className="font-mono text-xs text-neutral-700 space-y-0.5 sm:text-right">
-              <p>{contact.email}</p>
-              <p>{contact.githubHandle}</p>
+              <p>
+                {contact.email} • {contact.phone}
+              </p>
               <p>{contact.linkedinHandle}</p>
+              <p>{contact.githubHandle}</p>
             </div>
           </div>
 
@@ -97,7 +99,12 @@ export default function ResumeWindow() {
                   {owner.university}
                 </p>
                 <p className="text-xs text-neutral-700">
-                  {owner.degree} • CITU Parangal 2025 Academic Achiever
+                  {owner.degree} • Expected Graduation:{" "}
+                  {owner.expectedGraduation}
+                </p>
+                <p className="text-xs text-neutral-600 mt-0.5">
+                  <strong className="text-black">Honors:</strong>{" "}
+                  {owner.honors.join(", ")}
                 </p>
               </div>
               <span className="font-mono text-xs font-semibold border border-black px-2 py-0.5">
@@ -106,37 +113,35 @@ export default function ResumeWindow() {
             </div>
           </section>
 
-          {/* Technical Skills Summary */}
+          {/* Publications */}
           <section className="space-y-2">
             <h2 className="font-retro text-lg uppercase tracking-wider border-b border-black pb-1 font-bold">
-              Technical Skills
+              Publications
             </h2>
-            <div className="text-xs space-y-1.5 leading-relaxed text-neutral-800 pt-1">
-              <p>
-                <strong className="text-black">Languages:</strong>{" "}
-                {skills.languages.map((l) => l.name).join(", ")}
-              </p>
-              <p>
-                <strong className="text-black">
-                  Frameworks &amp; Libraries:
-                </strong>{" "}
-                {skills.frameworks.map((f) => f.name).join(", ")}
-              </p>
-              <p>
-                <strong className="text-black">Tools &amp; Platforms:</strong>{" "}
-                {skills.tools.map((t) => t.name).join(", ")}
-              </p>
-              <p>
-                <strong className="text-black">Core Competencies:</strong>{" "}
-                {owner.coreCompetencies.join(", ")}
-              </p>
+            <div className="space-y-2.5 pt-1">
+              {publications.map((pub) => (
+                <div key={pub.id} className="text-xs space-y-1">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <span className="font-bold text-sm text-black">
+                      {pub.title}
+                    </span>
+                    <span className="font-mono text-[11px] text-neutral-600 shrink-0">
+                      {pub.date}
+                    </span>
+                  </div>
+                  <p className="italic text-neutral-700">{pub.venue}</p>
+                  <p className="text-neutral-700 leading-relaxed">
+                    ▪ {pub.summary}
+                  </p>
+                </div>
+              ))}
             </div>
           </section>
 
-          {/* Selected Projects */}
+          {/* Technical Projects */}
           <section className="space-y-2.5">
             <h2 className="font-retro text-lg uppercase tracking-wider border-b border-black pb-1 font-bold">
-              Key Projects
+              Technical Projects
             </h2>
             <div className="space-y-3 pt-1">
               {projects.map((proj) => (
@@ -148,14 +153,22 @@ export default function ResumeWindow() {
                         — {proj.role}
                       </span>
                     </span>
-                    <a
-                      href={proj.linkUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mac-interactive font-mono text-[11px] underline hover:bg-black hover:text-white px-1"
-                    >
-                      {proj.linkLabel} ↗
-                    </a>
+                    {proj.linkUrl && proj.linkLabel ? (
+                      <a
+                        href={proj.linkUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mac-interactive font-mono text-[11px] underline hover:bg-black hover:text-white px-1"
+                      >
+                        {proj.linkLabel} ↗
+                      </a>
+                    ) : (
+                      proj.contextLabel && (
+                        <span className="font-mono text-[11px] text-neutral-600">
+                          {proj.contextLabel}
+                        </span>
+                      )
+                    )}
                   </div>
                   <p className="text-neutral-700 leading-relaxed">
                     {proj.summary}
@@ -165,10 +178,10 @@ export default function ResumeWindow() {
             </div>
           </section>
 
-          {/* Certifications & Honors */}
+          {/* Certifications & Awards */}
           <section className="space-y-2">
             <h2 className="font-retro text-lg uppercase tracking-wider border-b border-black pb-1 font-bold">
-              Credentials &amp; Honors
+              Certifications &amp; Awards
             </h2>
             <ul className="space-y-1.5 text-xs text-neutral-800 pt-1">
               {credentials.map((cred) => (
@@ -193,6 +206,41 @@ export default function ResumeWindow() {
                 </li>
               ))}
             </ul>
+          </section>
+
+          {/* Skills & Interests */}
+          <section className="space-y-2">
+            <h2 className="font-retro text-lg uppercase tracking-wider border-b border-black pb-1 font-bold">
+              Skills &amp; Interests
+            </h2>
+            <div className="text-xs space-y-1.5 leading-relaxed text-neutral-800 pt-1">
+              <p>
+                <strong className="text-black">Languages:</strong>{" "}
+                {skills.languages.map((l) => l.name).join(", ")}
+              </p>
+              <p>
+                <strong className="text-black">
+                  Frameworks &amp; Libraries:
+                </strong>{" "}
+                {skills.frameworks.map((f) => f.name).join(", ")}
+              </p>
+              <p>
+                <strong className="text-black">Tools &amp; Platforms:</strong>{" "}
+                {skills.tools.map((t) => t.name).join(", ")}
+              </p>
+              <p>
+                <strong className="text-black">Core Competencies:</strong>{" "}
+                {owner.coreCompetencies.join(", ")}
+              </p>
+              <p>
+                <strong className="text-black">Spoken Languages:</strong>{" "}
+                {owner.spokenLanguages.join(", ")}
+              </p>
+              <p>
+                <strong className="text-black">Interests:</strong>{" "}
+                {owner.interests.join(", ")}
+              </p>
+            </div>
           </section>
         </div>
       )}

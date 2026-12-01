@@ -34,7 +34,7 @@ export default function SkillsWindow() {
       <section className="border border-black bg-white shadow-mac">
         <div className="border-b border-black bg-neutral-100 px-3.5 py-2 flex items-center justify-between">
           <h3 className="font-retro text-lg tracking-wide uppercase font-bold">
-            01 // Programming Languages (8)
+            01 // Programming Languages ({skills.languages.length})
           </h3>
           <span className="font-mono text-[10px] text-neutral-600">
             /usr/bin/lang
@@ -59,7 +59,7 @@ export default function SkillsWindow() {
       <section className="border border-black bg-white shadow-mac">
         <div className="border-b border-black bg-neutral-100 px-3.5 py-2 flex items-center justify-between">
           <h3 className="font-retro text-lg tracking-wide uppercase font-bold">
-            02 // Frameworks &amp; Libraries (5)
+            02 // Frameworks &amp; Libraries ({skills.frameworks.length})
           </h3>
           <span className="font-mono text-[10px] text-neutral-600">
             /sys/frameworks
@@ -87,7 +87,7 @@ export default function SkillsWindow() {
       <section className="border border-black bg-white shadow-mac">
         <div className="border-b border-black bg-neutral-100 px-3.5 py-2 flex items-center justify-between">
           <h3 className="font-retro text-lg tracking-wide uppercase font-bold">
-            03 // Developer Tools &amp; Workflow
+            03 // Developer Tools &amp; Workflow ({skills.tools.length})
           </h3>
           <span className="font-mono text-[10px] text-neutral-600">
             /opt/tools
@@ -130,6 +130,41 @@ export default function SkillsWindow() {
               {item}
             </span>
           ))}
+        </div>
+      </section>
+
+      {/* 5. Spoken Languages & Interests */}
+      <section className="border border-black bg-white p-4 shadow-mac grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <h3 className="font-retro text-base uppercase tracking-wide font-bold border-b border-black pb-1.5 mb-2.5">
+            05 // Languages
+          </h3>
+          <div className="flex flex-wrap gap-2">
+            {owner.spokenLanguages.map((lang) => (
+              <span
+                key={lang}
+                className="px-2.5 py-1 border border-black bg-neutral-50 font-mono text-xs font-medium"
+              >
+                {lang}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <h3 className="font-retro text-base uppercase tracking-wide font-bold border-b border-black pb-1.5 mb-2.5">
+            06 // Interests
+          </h3>
+          <div className="flex flex-wrap gap-2">
+            {owner.interests.map((interest) => (
+              <span
+                key={interest}
+                className="px-2.5 py-1 border border-black bg-neutral-50 font-mono text-xs font-medium"
+              >
+                {interest}
+              </span>
+            ))}
+          </div>
         </div>
       </section>
     </div>

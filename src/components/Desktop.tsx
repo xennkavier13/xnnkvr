@@ -50,7 +50,7 @@ const WINDOW_CONFIGS: Record<WindowId, WindowConfig> = {
     id: "projects",
     title: "Projects — /xnnkvr/repositories",
     iconLabel: "Projects",
-    subtitleMeta: "5 items • 904K in disk • Ariadne, CampusGuru, Mimala, Quark, Hygin",
+    subtitleMeta: `${PORTFOLIO_DATA.projects.length} items • Ariadne, Quark, Mimala, Hygin, XNNKVR, CampusGuru, LIGA`,
     defaultBounds: { x: 88, y: 72, width: 680, height: 540 },
     minWidth: 380,
     minHeight: 300,
@@ -59,16 +59,20 @@ const WINDOW_CONFIGS: Record<WindowId, WindowConfig> = {
     id: "skills",
     title: "Skills & Tools — System Extensions",
     iconLabel: "Skills & Tools",
-    subtitleMeta: "19 extensions • Languages, Frameworks, & QA Tooling",
+    subtitleMeta: `${
+      PORTFOLIO_DATA.skills.languages.length +
+      PORTFOLIO_DATA.skills.frameworks.length +
+      PORTFOLIO_DATA.skills.tools.length
+    } extensions • Languages, Frameworks, & QA Tooling`,
     defaultBounds: { x: 132, y: 90, width: 630, height: 510 },
     minWidth: 360,
     minHeight: 280,
   },
   credentials: {
     id: "credentials",
-    title: "Credentials — Honors & Certifications",
+    title: "Credentials — Publications, Certs & Honors",
     iconLabel: "Credentials",
-    subtitleMeta: "4 verified records • PhilNITS FE, EY GDS, CITU Parangal, CodeChum",
+    subtitleMeta: `${PORTFOLIO_DATA.publications.length} publication • ${PORTFOLIO_DATA.credentials.length} verified records • ICBDE, PhilNITS, AWS, EY GDS`,
     defaultBounds: { x: 172, y: 106, width: 630, height: 500 },
     minWidth: 360,
     minHeight: 280,
@@ -84,9 +88,9 @@ const WINDOW_CONFIGS: Record<WindowId, WindowConfig> = {
   },
   resume: {
     id: "resume",
-    title: "Dabon_Resume.pdf — MacWrite Viewer",
+    title: `${PORTFOLIO_DATA.contact.resumeFileName} — MacWrite Viewer`,
     iconLabel: "Resume.pdf",
-    subtitleMeta: "PDF Document • Kenn Xavier Dabon CV • Mounted",
+    subtitleMeta: "PDF Document • Kenn Xavier Dabon Resume • Mounted",
     defaultBounds: { x: 116, y: 64, width: 660, height: 550 },
     minWidth: 360,
     minHeight: 300,

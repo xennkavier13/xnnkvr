@@ -26,7 +26,7 @@ export default function ProjectsWindow() {
               Featured Software Projects
             </h2>
             <p className="text-xs text-neutral-600 font-mono">
-              5 Repositories Mounted • Full-Stack, Developer Tools, &amp; Interactive Apps
+              {PORTFOLIO_DATA.projects.length} Projects Mounted • Full-Stack, Developer Tools, &amp; Interactive Apps
             </p>
           </div>
         </div>
@@ -34,7 +34,7 @@ export default function ProjectsWindow() {
         {/* Category Tabs */}
         <div className="flex flex-wrap gap-1">
           {[
-            { id: "all", label: "All (5)" },
+            { id: "all", label: `All (${PORTFOLIO_DATA.projects.length})` },
             { id: "tools", label: "SAST & Tools" },
             { id: "fullstack", label: "Full-Stack Web" },
             { id: "game", label: "Games & Audio" },
@@ -140,15 +140,23 @@ export default function ProjectsWindow() {
                       {isExpanded ? "Hide Specs ▲" : "Inspect Specs ▼"}
                     </button>
 
-                    <a
-                      href={project.linkUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mac-interactive px-3 py-1 border border-black bg-black text-white font-retro text-sm tracking-wide hover:bg-white hover:text-black shadow-[1px_1px_0px_#000] transition-none flex items-center gap-1.5"
-                    >
-                      <span>{project.linkLabel}</span>
-                      <span className="font-mono text-xs">↗</span>
-                    </a>
+                    {project.linkUrl && project.linkLabel ? (
+                      <a
+                        href={project.linkUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mac-interactive px-3 py-1 border border-black bg-black text-white font-retro text-sm tracking-wide hover:bg-white hover:text-black shadow-[1px_1px_0px_#000] transition-none flex items-center gap-1.5"
+                      >
+                        <span>{project.linkLabel}</span>
+                        <span className="font-mono text-xs">↗</span>
+                      </a>
+                    ) : (
+                      project.contextLabel && (
+                        <span className="px-2.5 py-1 border border-black bg-neutral-100 text-black font-mono text-[11px] font-semibold">
+                          {project.contextLabel}
+                        </span>
+                      )
+                    )}
                   </div>
                 </div>
               </div>

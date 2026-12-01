@@ -540,7 +540,7 @@ export default function AboutWindow({ onOpenWindow }: AboutWindowProps) {
           onClick={() => onOpenWindow("projects")}
           className="mac-interactive px-3.5 py-1.5 border border-black bg-black text-white font-retro font-bold text-sm sm:text-base tracking-wide hover:bg-white hover:text-black shadow-mac transition-none"
         >
-          Open Projects (5) ↗
+          Open Projects ({PORTFOLIO_DATA.projects.length}) ↗
         </button>
         <button
           type="button"
@@ -554,7 +554,7 @@ export default function AboutWindow({ onOpenWindow }: AboutWindowProps) {
           onClick={() => onOpenWindow("credentials")}
           className="mac-interactive px-3.5 py-1.5 border border-black bg-white text-black font-retro font-bold text-sm sm:text-base tracking-wide hover:bg-black hover:text-white shadow-mac transition-none"
         >
-          View Credentials (4)
+          View Credentials ({PORTFOLIO_DATA.credentials.length + PORTFOLIO_DATA.publications.length})
         </button>
         <button
           type="button"
