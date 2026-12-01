@@ -82,15 +82,24 @@ export default function MenuBar({
     return () => clearInterval(timer);
   }, [showSeconds]);
 
-  // Close dropdown when clicking outside
+  // Close dropdown when clicking outside or triggering an Alt shortcut
   useEffect(() => {
     const handleOutsideClick = (e: MouseEvent) => {
       if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
         setOpenMenu(null);
       }
     };
+    const handleShortcutKey = (e: KeyboardEvent) => {
+      if (e.altKey || e.key === "Escape") {
+        setOpenMenu(null);
+      }
+    };
     window.addEventListener("mousedown", handleOutsideClick);
-    return () => window.removeEventListener("mousedown", handleOutsideClick);
+    window.addEventListener("keydown", handleShortcutKey);
+    return () => {
+      window.removeEventListener("mousedown", handleOutsideClick);
+      window.removeEventListener("keydown", handleShortcutKey);
+    };
   }, []);
 
   const toggleMenu = (menu: OpenMenu) => {
@@ -161,7 +170,7 @@ export default function MenuBar({
                 className="mac-interactive w-full text-left px-3 py-1.5 flex items-center justify-between hover:bg-black hover:text-white text-sm"
               >
                 <span>About This Portfolio...</span>
-                <span className="font-mono text-xs">⌘I</span>
+                <span className="font-mono text-xs">Alt+I</span>
               </button>
               <button
                 type="button"
@@ -204,7 +213,7 @@ export default function MenuBar({
                 className="mac-interactive w-full text-left px-3 py-1.5 flex items-center justify-between hover:bg-black hover:text-white"
               >
                 <span>Open About Me</span>
-                <span className="font-mono text-xs">⌘1</span>
+                <span className="font-mono text-xs">Alt+1</span>
               </button>
               <button
                 type="button"
@@ -215,7 +224,7 @@ export default function MenuBar({
                 className="mac-interactive w-full text-left px-3 py-1.5 flex items-center justify-between hover:bg-black hover:text-white"
               >
                 <span>Open Projects</span>
-                <span className="font-mono text-xs">⌘2</span>
+                <span className="font-mono text-xs">Alt+2</span>
               </button>
               <button
                 type="button"
@@ -226,7 +235,7 @@ export default function MenuBar({
                 className="mac-interactive w-full text-left px-3 py-1.5 flex items-center justify-between hover:bg-black hover:text-white"
               >
                 <span>Open Skills &amp; Tools</span>
-                <span className="font-mono text-xs">⌘3</span>
+                <span className="font-mono text-xs">Alt+3</span>
               </button>
               <button
                 type="button"
@@ -237,7 +246,7 @@ export default function MenuBar({
                 className="mac-interactive w-full text-left px-3 py-1.5 flex items-center justify-between hover:bg-black hover:text-white"
               >
                 <span>Open Credentials</span>
-                <span className="font-mono text-xs">⌘4</span>
+                <span className="font-mono text-xs">Alt+4</span>
               </button>
               <button
                 type="button"
@@ -248,7 +257,7 @@ export default function MenuBar({
                 className="mac-interactive w-full text-left px-3 py-1.5 flex items-center justify-between hover:bg-black hover:text-white"
               >
                 <span>Open Resume.pdf</span>
-                <span className="font-mono text-xs">⌘5</span>
+                <span className="font-mono text-xs">Alt+5</span>
               </button>
 
               <div className="my-1 border-t border-black border-dashed" />
@@ -262,7 +271,7 @@ export default function MenuBar({
                 className="mac-interactive w-full text-left px-3 py-1.5 flex items-center justify-between hover:bg-black hover:text-white"
               >
                 <span>Open All Sections</span>
-                <span className="font-mono text-xs">⌘O</span>
+                <span className="font-mono text-xs">Alt+O</span>
               </button>
               <button
                 type="button"
@@ -273,7 +282,7 @@ export default function MenuBar({
                 className="mac-interactive w-full text-left px-3 py-1.5 flex items-center justify-between hover:bg-black hover:text-white"
               >
                 <span>Close Active Window</span>
-                <span className="font-mono text-xs">⌘W</span>
+                <span className="font-mono text-xs">Alt+W</span>
               </button>
               <button
                 type="button"
@@ -284,7 +293,7 @@ export default function MenuBar({
                 className="mac-interactive w-full text-left px-3 py-1.5 flex items-center justify-between hover:bg-black hover:text-white"
               >
                 <span>Close All Windows</span>
-                <span className="font-mono text-xs">⌥⌘W</span>
+                <span className="font-mono text-xs">Alt+⇧W</span>
               </button>
             </div>
           )}
@@ -316,7 +325,7 @@ export default function MenuBar({
                 className="mac-interactive w-full text-left px-3 py-1.5 flex items-center justify-between hover:bg-black hover:text-white"
               >
                 <span>Copy Email Address</span>
-                <span className="font-mono text-xs">⌘C</span>
+                <span className="font-mono text-xs">Alt+C</span>
               </button>
               <button
                 type="button"
@@ -327,7 +336,7 @@ export default function MenuBar({
                 className="mac-interactive w-full text-left px-3 py-1.5 flex items-center justify-between hover:bg-black hover:text-white"
               >
                 <span>Copy GitHub URL</span>
-                <span className="font-mono text-xs">⌘G</span>
+                <span className="font-mono text-xs">Alt+G</span>
               </button>
               <button
                 type="button"
@@ -338,7 +347,7 @@ export default function MenuBar({
                 className="mac-interactive w-full text-left px-3 py-1.5 flex items-center justify-between hover:bg-black hover:text-white"
               >
                 <span>Copy LinkedIn URL</span>
-                <span className="font-mono text-xs">⌘L</span>
+                <span className="font-mono text-xs">Alt+L</span>
               </button>
             </div>
           )}
@@ -370,7 +379,7 @@ export default function MenuBar({
                 className="mac-interactive w-full text-left px-3 py-1.5 flex items-center justify-between hover:bg-black hover:text-white"
               >
                 <span>Clean Up Desktop</span>
-                <span className="font-mono text-xs">⌘K</span>
+                <span className="font-mono text-xs">Alt+K</span>
               </button>
               <button
                 type="button"
@@ -408,7 +417,7 @@ export default function MenuBar({
                 className="mac-interactive w-full text-left px-3 py-1.5 flex items-center justify-between hover:bg-black hover:text-white"
               >
                 <span>Restart (Replay Boot)...</span>
-                <span className="font-mono text-xs">⌘R</span>
+                <span className="font-mono text-xs">Alt+R</span>
               </button>
             </div>
           )}
@@ -485,7 +494,7 @@ export default function MenuBar({
                 className="mac-interactive w-full text-left px-3 py-1.5 flex items-center justify-between hover:bg-black hover:text-white"
               >
                 <span>Open Contact Card...</span>
-                <span className="font-mono text-xs">⌘M</span>
+                <span className="font-mono text-xs">Alt+M</span>
               </button>
             </div>
           )}

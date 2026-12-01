@@ -239,6 +239,108 @@ export default function Desktop() {
     });
   }, [showToast]);
 
+  // Global Alt keyboard shortcuts matching the Menu Bar
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (isBooting) return;
+
+      // Close system modal on Escape
+      if (e.key === "Escape" && showSystemModal) {
+        e.preventDefault();
+        setShowSystemModal(false);
+        return;
+      }
+
+      if (!e.altKey || e.ctrlKey || e.metaKey) return;
+
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+
+      switch (e.code) {
+        case "KeyI":
+          e.preventDefault();
+          setShowSystemModal((prev) => !prev);
+          break;
+        case "Digit1":
+          e.preventDefault();
+          handleOpenWindow("about");
+          break;
+        case "Digit2":
+          e.preventDefault();
+          handleOpenWindow("projects");
+          break;
+        case "Digit3":
+          e.preventDefault();
+          handleOpenWindow("skills");
+          break;
+        case "Digit4":
+          e.preventDefault();
+          handleOpenWindow("credentials");
+          break;
+        case "Digit5":
+          e.preventDefault();
+          handleOpenWindow("resume");
+          break;
+        case "KeyO":
+          e.preventDefault();
+          handleOpenAllWindows();
+          break;
+        case "KeyW":
+          e.preventDefault();
+          if (e.shiftKey) {
+            handleCloseAllWindows();
+          } else {
+            handleCloseActiveWindow();
+          }
+          break;
+        case "KeyC":
+          e.preventDefault();
+          handleCopyToast(PORTFOLIO_DATA.contact.email, "Email Address");
+          break;
+        case "KeyG":
+          e.preventDefault();
+          handleCopyToast(PORTFOLIO_DATA.contact.github, "GitHub URL");
+          break;
+        case "KeyL":
+          e.preventDefault();
+          handleCopyToast(PORTFOLIO_DATA.contact.linkedin, "LinkedIn URL");
+          break;
+        case "KeyK":
+          e.preventDefault();
+          handleResetLayout();
+          break;
+        case "KeyR":
+          e.preventDefault();
+          setIsBooting(true);
+          break;
+        case "KeyM":
+          e.preventDefault();
+          handleOpenWindow("contact");
+          break;
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [
+    isBooting,
+    showSystemModal,
+    handleOpenWindow,
+    handleOpenAllWindows,
+    handleCloseActiveWindow,
+    handleCloseAllWindows,
+    handleCopyToast,
+    handleResetLayout,
+  ]);
+
   // Compute responsive initial bounds once when a window mounts or resets
   const getInitialBounds = useCallback((id: WindowId): WindowBounds => {
     const base = WINDOW_CONFIGS[id].defaultBounds;
