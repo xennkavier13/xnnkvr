@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { PORTFOLIO_DATA, WindowId } from "@/data/portfolioData";
-import { HappyMacIcon, MusicNotePixelIcon } from "@/components/icons/PixelIcons";
+import { MusicNotePixelIcon } from "@/components/icons/PixelIcons";
 
 interface AboutWindowProps {
   onOpenWindow: (id: WindowId) => void;
@@ -274,9 +274,13 @@ export default function AboutWindow({ onOpenWindow }: AboutWindowProps) {
       {/* Hero Identity Card */}
       <div className="border border-black bg-neutral-50 p-4 shadow-mac flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="flex items-center gap-4">
-          {/* Pixel Art Macintosh Badge */}
-          <div className="border border-black bg-white p-2 shadow-[2px_2px_0px_#000] shrink-0">
-            <HappyMacIcon size={56} />
+          {/* Profile Portrait */}
+          <div className="w-20 h-20 sm:w-24 sm:h-24 border border-black bg-white p-1 shadow-[2px_2px_0px_#000] shrink-0 overflow-hidden">
+            <img
+              src="/front_facing_photo.jpg"
+              alt={owner.name}
+              className="w-full h-full object-cover object-center block grayscale contrast-[1.18] brightness-[1.03]"
+            />
           </div>
 
           <div>
