@@ -317,6 +317,20 @@ export const PORTFOLIO_DATA = {
       ],
     },
     {
+      id: "pitch-perfect-2026",
+      title: "Pitch Perfect 2026 — Top 10 Finalist",
+      issuer: "Cebu Institute of Technology – University (CIT-U)",
+      category: "Top 10 Finalist • Pitch Competition",
+      description:
+        "Selected among the top 10 finalists out of 28 teams to pitch Ariadne in CIT-U.",
+      badgeCode: "PITCH-PERFECT-2026",
+      screenshotUrls: [
+        "/credentials/pitch-perfect-1.jpg",
+        "/credentials/pitch-perfect-2.jpg",
+        "/credentials/pitch-perfect-3.jpg",
+      ],
+    },
+    {
       id: "codechum-oop",
       title: "Java Object-Oriented Programming Certification",
       issuer: "CodeChum × CIT-U",
